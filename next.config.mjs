@@ -37,3 +37,7 @@ const nextConfig = {
 }
 
 export default nextConfig
+
+// Integrasi OpenNext Cloudflare untuk `next dev` (akses binding Cloudflare saat development lokal)
+import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare'
+initOpenNextCloudflareForDev()

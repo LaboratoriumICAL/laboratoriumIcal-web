@@ -477,7 +477,7 @@ export default function ModulePage({ user, setCurrentPage }: ModulePageProps) {
                       </button>
                     ) : (
                       <a
-                        href={`/modul/${mod.file_path}?download=1`}
+                        href={`/api/download-modul?file=${encodeURIComponent(mod.file_path || '')}`}
                         download
                         className="flex-1 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 flex items-center justify-center gap-1.5 cursor-pointer"
                         style={{
@@ -537,7 +537,7 @@ export default function ModulePage({ user, setCurrentPage }: ModulePageProps) {
 
               <div className="flex items-center gap-2 shrink-0">
                 <a
-                  href={`/modul/${previewModul.file_path}?download=1`}
+                  href={`/api/download-modul?file=${encodeURIComponent(previewModul.file_path || '')}`}
                   download
                   className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl font-semibold text-xs text-white bg-[#2F4D7B] hover:bg-[#172554] transition-colors shadow-xs"
                 >

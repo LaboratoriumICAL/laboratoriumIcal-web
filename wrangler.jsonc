@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ical-website",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-02",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Self-reference binding yang dipakai OpenNext (sesuai dokumentasi); "service" harus sama dengan "name"
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "ical-website"
+    }
+  ]
+}

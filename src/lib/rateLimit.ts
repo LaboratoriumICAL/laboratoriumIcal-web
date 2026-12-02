@@ -13,6 +13,9 @@ interface RateLimitResult {
 }
 
 // In-memory store berbasis Map: key="${prefix}:${ip}" -> array timestamp [ms, ms, ...]
+// CATATAN: Map di memori ini hanya berlaku per instance (isolate Cloudflare Workers / serverless
+// function). Tiap instance punya hitungan sendiri dan hilang saat instance di-recycle, jadi
+// pembatasan ini bersifat "best effort", bukan batas global yang ketat.
 const rateLimitMap = new Map<string, number[]>()
 
 /**
@@ -20,6 +23,10 @@ const rateLimitMap = new Map<string, number[]>()
  * dengan fallback ke x-real-ip atau localhost.
  */
 export function getClientIp(req: NextRequest): string {
+  // Cloudflare: cf-connecting-ip adalah IP klien asli dan tidak bisa dipalsukan dari luar Cloudflare
+  const cfIp = req.headers.get('cf-connecting-ip')
+  if (cfIp) return cfIp.trim()
+
   const forwarded = req.headers.get('x-forwarded-for')
   if (forwarded) {
     // Ambil IP pertama jika terdapat chain proxy

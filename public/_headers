@@ -1,0 +1,9 @@
+/_next/static/*
+  Cache-Control: public,max-age=31536000,immutable
+
+/template/*
+  Content-Disposition: attachment
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/modul/*
+  Cache-Control: no-cache, must-revalidate
