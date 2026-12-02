@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ical-website",
+  "name": "laboratoriumical-web",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-02",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
@@ -12,7 +12,7 @@
     {
       // Self-reference binding yang dipakai OpenNext (sesuai dokumentasi); "service" harus sama dengan "name"
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "ical-website"
+      "service": "laboratoriumical-web"
     }
   ]
 }
